@@ -1,1 +1,18 @@
-{"background_color":"#FBFAF7","description":"高校官网通知的自动归档与检索：只抓公开页面，不登录、不存储个人信息。","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"/notice-radar-site/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"/notice-radar-site/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"/notice-radar-site/icon-maskable-512.png","type":"image/png"}],"lang":"zh-CN","name":"校园通知雷达","scope":"./","short_name":"通知雷达","start_url":"./","theme_color":"#B23A2E"}
+{
+  "name": "校园通知雷达",
+  "short_name": "通知雷达",
+  "description": "高校官网通知的自动归档与检索：只抓公开页面，不登录、不存储个人信息。",
+  "lang": "zh-CN",
+  "id": "/notice-radar-site/",
+  "start_url": "/notice-radar-site/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBFAF7",
+  "theme_color": "#B23A2E",
+  "icons": [
+    { "src": "/notice-radar-site/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/notice-radar-site/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/notice-radar-site/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
