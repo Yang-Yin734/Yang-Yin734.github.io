@@ -3,27 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>校园通知雷达 · 已换地址</title>
-<meta http-equiv="refresh" content="0;url=/notice-radar-site/">
+<title>校园通知雷达</title>
+<meta name="theme-color" content="#B23A2E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/notice-radar-site/favicon.ico">
+<link rel="apple-touch-icon" href="/notice-radar-site/apple-touch-icon.png">
 <link rel="canonical" href="https://yang-yin734.github.io/notice-radar-site/">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
-background:#FBFAF7;color:#1A1A1A;font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
-@media (prefers-color-scheme:dark){body{background:#151311;color:#EDE9E2}}
-.box{max-width:460px;text-align:center}
-h1{margin:0 0 10px;font-size:20px;font-weight:650}
-p{margin:0 0 22px;color:#6E6A63;font-size:14px}
-@media (prefers-color-scheme:dark){p{color:#9A948A}}
-a{display:inline-block;background:#B23A2E;color:#fff;text-decoration:none;border-radius:8px;padding:12px 22px;font-weight:600;font-size:15px}
-@media (prefers-color-scheme:dark){a{background:#D9614F}}
-code{font-size:13px;background:rgba(128,128,128,.12);padding:2px 6px;border-radius:4px}
+html,body{margin:0;height:100%;background:#FBFAF7;color:#1A1A1A;
+font:15px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){html,body{background:#151311;color:#EDE9E2}}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:12px;
+align-items:center;justify-content:center;text-align:center;padding:24px}
+#loading a{color:#B23A2E;font-weight:600}
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>网页版换地址了</h1>
-  <p>源码仓库转为私有后，网页版与安装包搬到了新的站点仓库。</p>
-  <a href="/notice-radar-site/">前往 <code>/notice-radar-site/</code></a>
+<div id="loading">
+  <div>校园通知雷达加载中…</div>
+  <a href="/notice-radar-site/">长时间没显示？点这里打开新地址</a>
 </div>
+<script>
+(function () {
+  // 桌面端已安装的网页应用指向旧地址 /notice-radar/（scope 也在这里）。
+  // 直接跳转到 /notice-radar-site/ 会跳出应用范围，窗口里只剩空白/跳转页。
+  // 所以旧地址不再跳转，而是在原窗口内嵌加载新站，应用照常显示。
+  // 同时注销旧地址残留的 Service Worker 并清缓存，避免它继续喂旧外壳。
+  function show() {
+    var f = document.createElement('iframe');
+    f.id = 'app';
+    f.title = '校园通知雷达';
+    f.src = '/notice-radar-site/';
+    f.onload = function () {
+      var l = document.getElementById('loading');
+      if (l) l.remove();
+    };
+    document.body.appendChild(f);
+  }
+  var cleanup = Promise.resolve();
+  if ('serviceWorker' in navigator) {
+    cleanup = navigator.serviceWorker.getRegistrations().then(function (regs) {
+      var old = regs.filter(function (r) {
+        return r.scope.indexOf('/notice-radar/') >= 0 && r.scope.indexOf('/notice-radar-site/') < 0;
+      });
+      if (!old.length) return null;
+      var jobs = old.map(function (r) { return r.unregister(); });
+      if ('caches' in window) {
+        jobs.push(caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        }));
+      }
+      return Promise.all(jobs);
+    }).catch(function () {});
+  }
+  cleanup.then(show, show);
+})();
+</script>
 </body>
 </html>
